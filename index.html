@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f8faff;--surface:#fff;--ink:#1d2547;--ink2:#3d4566;--muted:#8a90a8;--line:#e8ebf5;--line2:#d9def0;--soft:#f2f4fb;--pink:#ff6fae;--pink-d:#e8458f;--pink-l:#ffe4f0;--sky:#4cc3ff;--sky-d:#1597e5;--sky-l:#e0f4ff;--grad:linear-gradient(120deg,#ff6fae 0%,#ff9ccb 35%,#7fd0ff 70%,#3fb8ff 100%);--ok:#22b07d;--warn:#e08a00;--danger:#e0445a;--r:22px;--display:'Prompt','Leelawadee UI',Tahoma,sans-serif;--body:'IBM Plex Sans Thai','Leelawadee UI',Tahoma,Arial,sans-serif;--num:'Barlow Condensed','Prompt',sans-serif;--c:#ff6fae;--ease:cubic-bezier(.2,.75,.2,1)}
-[data-sport="football"]{--c:#22b07d}[data-sport="futsal"]{--c:#3fa2ff}[data-sport="volleyball"]{--c:#f2a516}[data-sport="tabletennis"]{--c:#ff5c8a}[data-sport="petanque"]{--c:#9b7cff}[data-sport="takraw"]{--c:#ff8a4c}
+[data-sport="football"]{--c:#22b07d}[data-sport="futsal"]{--c:#3fa2ff}[data-sport="volleyball"]{--c:#f2a516}[data-sport="tabletennis"]{--c:#ff5c8a}[data-sport="petanque"]{--c:#9b7cff}[data-sport="takraw"]{--c:#ff8a4c}[data-sport="handball"]{--c:#e05252}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;background:radial-gradient(900px 520px at 100% 0,rgba(255,170,210,.22),transparent 60%),radial-gradient(800px 520px at 0 100%,rgba(130,205,255,.2),transparent 60%),var(--bg);background-attachment:fixed}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}
@@ -95,7 +95,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disa
 .sec-h h2{font:700 30px/1.2 var(--display);margin:2px 0 0;letter-spacing:-.3px}
 .link{border:0;background:none;font:500 14px var(--display);display:inline-flex;gap:6px;align-items:center;padding:6px 0;color:var(--sky-d);background-image:var(--grad);background-size:100% 2px;background-repeat:no-repeat;background-position:0 100%}
 .link .ico{transition:transform .3s var(--ease)}.link:hover .ico{transform:translateX(4px)}
-.sports{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sports{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .sp{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;min-height:210px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
 .sp:after{content:"";position:absolute;inset:auto -30% -60% auto;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.07;transition:transform .5s var(--ease)}
 .sp:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 22px 40px -18px rgba(255,111,174,.5)}.sp:hover:after{transform:scale(1.6)}
@@ -517,6 +517,7 @@ const ICONS={
  tabletennis:'<circle cx="10" cy="10" r="6.3"/><path d="M14.6 14.6l5 5"/><circle cx="19" cy="5.5" r="1.8"/>',
  petanque:'<circle cx="8.5" cy="14.5" r="5"/><path d="M4 13c2.8 1.4 6.2 1.4 9 0"/><circle cx="17" cy="16.2" r="3.3"/><circle cx="17.5" cy="6.5" r="1.6"/>',
  takraw:'<circle cx="12" cy="12" r="9"/><path d="M5.8 6.2l12.4 11.6M5.8 17.8L18.2 6.2M3 12h18M12 3v18" stroke-width="1.3"/>',
+ handball:'<circle cx="8.5" cy="4.6" r="1.9"/><path d="M8.5 7.6v6.2l-3.2 6.6M8.5 13.8l3.4 6.6M8.5 10l-4.2 1.8M8.5 9.4l5.6-4.2"/><circle cx="17.6" cy="4.4" r="2.6"/>',
  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
  pin:'<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
@@ -534,20 +535,21 @@ const BASIC=['primary_male','primary_female','secondary_male','secondary_female'
 const SPORTS=[{id:'football',name:'ฟุตบอล',en:'Football',duration:60,durByDiv:{primary_male:60,primary_female:60,secondary_male:60,secondary_female:60},venue:'สนามฟุตบอล',courts:1,divs:BASIC},{id:'futsal',name:'ฟุตซอล',en:'Futsal',duration:60,venue:'สนามฟุตซอล',courts:1,divs:['primary_male','secondary_male']},{id:'volleyball',name:'วอลเลย์บอล',en:'Volleyball',duration:60,venue:'สนามวอลเลย์บอล',courts:1,divs:BASIC},
  {id:'tabletennis',name:'ปิงปอง',en:'Table Tennis',duration:15,venue:'โต๊ะปิงปอง',courts:1,byLevel:true,divs:['p_sgl_m','p_sgl_f','p_dbl_m','p_dbl_f','p_team_x','s_sgl_m','s_sgl_f','s_dbl_m','s_dbl_f','s_team_x']},
  {id:'petanque',name:'เปตอง',en:'Pétanque',duration:45,venue:'สนามเปตอง',courts:8,divs:['p_sgl_m','p_sgl_f','p_dbl_m','p_dbl_f','p_team_m','p_team_f','s_sgl_m','s_sgl_f','s_dbl_m','s_dbl_f','s_team_m','s_team_f']},
- {id:'takraw',name:'ตะกร้อ',en:'Sepak Takraw',duration:40,venue:'สนามตะกร้อ',courts:1,divs:BASIC}];
-const DEF_DAYS={football:['2026-12-15','2026-12-17','2026-12-18'],futsal:['2026-12-15','2026-12-17','2026-12-18'],volleyball:['2026-12-15','2026-12-17','2026-12-18'],takraw:['2026-12-15','2026-12-17','2026-12-18'],tabletennis:['2026-12-14'],petanque:['2026-12-14']};
-const TEAM_SPORTS=['football','futsal','volleyball','takraw'];
+ {id:'takraw',name:'ตะกร้อ',en:'Sepak Takraw',duration:40,venue:'สนามตะกร้อ',courts:1,divs:BASIC},
+ {id:'handball',name:'แฮนด์บอล',en:'Handball',duration:50,venue:'สนามแฮนด์บอล',courts:1,divs:BASIC}];
+const DEF_DAYS={football:['2026-12-15','2026-12-17','2026-12-18'],futsal:['2026-12-15','2026-12-17','2026-12-18'],volleyball:['2026-12-15','2026-12-17','2026-12-18'],takraw:['2026-12-15','2026-12-17','2026-12-18'],handball:['2026-12-15','2026-12-17','2026-12-18'],tabletennis:['2026-12-14'],petanque:['2026-12-14']};
+const TEAM_SPORTS=['football','futsal','volleyball','takraw','handball'];
 const SCHOOLS_DEF={p:'โรงเรียนชุมชนบ้านหนองผึ้ง (ประพันธ์คุรุราษฎร์อุทิศ)',s:'โรงเรียนหนองผึ้งวิทยาคาร'};
 const PLAN_DEF=[
  {id:'pq_td',label:'เปตอง ประเภททีมและคู่ — ช่วงเช้า (รอบแรก รอบรองฯ)',sports:['petanque'],kinds:['team','dbl'],rounds:[0,1],def:['2026-12-14','09:00','12:00']},
  {id:'pq_tdf',label:'เปตอง ประเภททีมและคู่ — รอบชิง ช่วงบ่าย',sports:['petanque'],kinds:['team','dbl'],rounds:[2],def:['2026-12-14','13:00','17:00']},
  {id:'pq_s',label:'เปตอง ประเภทเดี่ยว — ช่วงบ่าย (ทุกรอบ)',sports:['petanque'],kinds:['sgl'],rounds:[0,1,2],def:['2026-12-14','13:00','17:00']},
  {id:'tt',label:'ปิงปอง ทุกประเภท (ทุกรอบ)',sports:['tabletennis'],rounds:[0,1,2],def:['2026-12-14','09:30','17:00']},
- {id:'r1',label:'ฟุตบอล ฟุตซอล วอลเลย์บอล ตะกร้อ — รอบแรก',sports:TEAM_SPORTS,rounds:[0],def:['2026-12-15','09:00','17:00']},
+ {id:'r1',label:'ฟุตบอล ฟุตซอล วอลเลย์บอล ตะกร้อ แฮนด์บอล — รอบแรก',sports:TEAM_SPORTS,rounds:[0],def:['2026-12-15','09:00','17:00']},
  {id:'semiFF',label:'ฟุตบอลหญิง ประถม/มัธยม — รอบรองฯ คู่ที่ 2 (ยกมาแข่งวันที่ 15)',sports:['football'],gender:'f',matches:['M2'],rounds:[1],def:['2026-12-15','09:00','17:00']},
- {id:'semiVT',label:'ฟุตซอล วอลเลย์บอล ตะกร้อ (ทุกประเภท) — รอบรองฯ คู่ที่ 2 (ยกมาแข่งวันที่ 15)',sports:['futsal','volleyball','takraw'],matches:['M2'],rounds:[1],def:['2026-12-15','09:00','17:00']},
- {id:'semi',label:'ฟุตบอล ฟุตซอล วอลเลย์บอล ตะกร้อ — รอบรองชนะเลิศ',sports:TEAM_SPORTS,rounds:[1],def:['2026-12-17','09:00','12:00']},
- {id:'fin3',label:'ฟุตซอล วอลเลย์บอล ตะกร้อ — รอบชิง',sports:['futsal','volleyball','takraw'],rounds:[2],def:['2026-12-17','13:00','17:00']},
+ {id:'semiVT',label:'ฟุตซอล วอลเลย์บอล ตะกร้อ แฮนด์บอล (ทุกประเภท) — รอบรองฯ คู่ที่ 2 (ยกมาแข่งวันที่ 15)',sports:['futsal','volleyball','takraw','handball'],matches:['M2'],rounds:[1],def:['2026-12-15','09:00','17:00']},
+ {id:'semi',label:'ฟุตบอล ฟุตซอล วอลเลย์บอล ตะกร้อ แฮนด์บอล — รอบรองชนะเลิศ',sports:TEAM_SPORTS,rounds:[1],def:['2026-12-17','09:00','12:00']},
+ {id:'fin3',label:'ฟุตซอล วอลเลย์บอล ตะกร้อ แฮนด์บอล — รอบชิง',sports:['futsal','volleyball','takraw','handball'],rounds:[2],def:['2026-12-17','13:00','17:00']},
  {id:'finFFp',label:'ฟุตบอลหญิง ประถม — รอบชิง (เริ่มตรงเวลา)',sports:['football'],gender:'f',level:'p',fixed:true,rounds:[2],def:['2026-12-17','14:00','14:00']},
  {id:'finFFs',label:'ฟุตบอลหญิง มัธยม — รอบชิง (เริ่มตรงเวลา)',sports:['football'],gender:'f',level:'s',fixed:true,secFinal:true,rounds:[2],def:['2026-12-17','15:00','15:00']},
  {id:'finFMp',label:'ฟุตบอลชาย ประถม — รอบชิง',sports:['football'],gender:'m',level:'p',rounds:[2],def:['2026-12-18','13:00','17:00']},
@@ -1027,7 +1029,7 @@ function settingsHTML(){const z=state.settings,es=allEvents(),errs=warnings(es),
   <label class="f"><span>เริ่มแข่งขัน</span><input type="time" class="input" id="fromTime" value="${z.timeFrom}"></label><label class="f"><span>สิ้นสุดแข่งขัน</span><input type="time" class="input" id="toTime" value="${z.timeTo}"></label>
   <label class="f"><span>พักกลางวัน ตั้งแต่</span><input type="time" class="input" id="lunchFrom" value="${z.lunchFrom||''}"></label><label class="f"><span>ถึง (ไม่เริ่มนัดใหม่ช่วงนี้)</span><input type="time" class="input" id="lunchTo" value="${z.lunchTo||''}"></label><label class="f"><span>แข่งเลยเวลาพักได้ (นาที · ยกเว้นฟุตบอล)</span><input type="number" class="input" id="lunchGrace" min="0" max="60" step="5" value="${z.lunchGrace??30}"></label>
   <label class="f"><span>ช่วงเวลาที่ใช้จัด</span><select class="input" id="interval">${[5,10,15,30].map(n=>`<option value="${n}" ${Number(z.interval)===n?'selected':''}>ทุก ${n} นาที</option>`).join('')}</select></label><label class="f"><span>พักก่อนนัดถัดไป (นาที)</span><select class="input" id="rest">${[...new Set([0,15,30,60,Number(z.rest)])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${Number(z.rest)===n?'selected':''}>${n?n+' นาที':'ไม่พัก (0 นาที)'}</option>`).join('')}</select></label></div>
-  <label class="check"><input type="checkbox" id="sepIndiv" ${z.sepIndiv?'checked':''}><span><b>ปิงปองและเปตองใช้นักกีฬาคนละชุด</b> — ไม่ต้องกันเวลาชนกับกีฬาประเภททีม (ฟุตบอล ฟุตซอล วอลเลย์บอล ตะกร้อ) และไม่ต้องกันเวลาระหว่างปิงปองกับเปตอง</span></label>
+  <label class="check"><input type="checkbox" id="sepIndiv" ${z.sepIndiv?'checked':''}><span><b>ปิงปองและเปตองใช้นักกีฬาคนละชุด</b> — ไม่ต้องกันเวลาชนกับกีฬาประเภททีม (ฟุตบอล ฟุตซอล วอลเลย์บอล ตะกร้อ แฮนด์บอล) และไม่ต้องกันเวลาระหว่างปิงปองกับเปตอง</span></label>
   <label class="check"><input type="checkbox" id="sepEvents" ${z.sepEvents?'checked':''}><span><b>ปิงปอง/เปตอง แต่ละประเภทใช้นักกีฬาคนละคน</b> — เช่น ผู้เล่นเดี่ยวไม่ได้ลงคู่หรือทีม จึงไม่ต้องกันเวลาระหว่างประเภทในกีฬาเดียวกัน</span></label>
   <label class="check"><input type="checkbox" id="strict" ${z.strict?'checked':''}><span><b>โหมดเคร่งครัด</b> — ทีมชื่อเดียวกันห้ามแข่งชนเวลากัน แม้คนละรุ่นหรือคนละเพศ (อาจต้องใช้วันมากขึ้น)</span></label>
   <div class="f wide"><span>ใช้กฎ “ทีมเดียวกันห้ามแข่งชนเวลา” กับทีม</span><div class="clash-teams">${TEAMS.map((t,i)=>`<label class="check"><input type="checkbox" class="clash-team" value="${i}" ${clashTeams().includes(i)?'checked':''}><span>${safe(t)}</span></label>`).join('')}</div><small class="tiny">ทีมที่ไม่ได้เลือก ระบบจะไม่กันเวลาชนให้ (นักกีฬาแต่ละกีฬาเป็นคนละชุด) · ค่าเริ่มต้น: ศูนย์เครือข่ายที่ 10 ชุดที่ 1 และ 2</small></div>
@@ -1037,7 +1039,7 @@ function settingsHTML(){const z=state.settings,es=allEvents(),errs=warnings(es),
  <div class="grid2" style="margin-top:16px"><div class="card"><h3>กำหนดการแข่งขัน</h3><p class="d">วันและช่วงเวลาของแต่ละรอบ ระบบจะจัดเวลาแต่ละนัดให้อยู่ในช่วงนี้เท่านั้น (เช้า 09:00–12:00 · บ่าย 13:00–17:00)</p>
   <div class="plan-row head"><span>รายการ</span><span>วัน</span><span>เริ่ม</span><span>ถึง</span></div>
   ${PLAN_DEF.map(r=>{const pl=z.plan[r.id];return `<div class="plan-row"><span class="pl-l">${r.label}</span><select class="input" id="plan-d-${r.id}" aria-label="วัน ${r.label}">${dateList(z.dateFrom,z.dateTo).map(d=>`<option value="${d}" ${pl.date===d?'selected':''}>${TH_D[pd(d).w].slice(0,3)}. ${dShort(d)}</option>`).join('')}</select><input type="time" class="input" id="plan-f-${r.id}" value="${pl.from}" aria-label="เริ่ม ${r.label}">${r.fixed?`<span class="pl-fixed">เริ่มตรงเวลา</span><input type="hidden" id="plan-t-${r.id}" value="${pl.to}">`:`<input type="time" class="input" id="plan-t-${r.id}" value="${pl.to}" aria-label="ถึง ${r.label}">`}</div>`}).join('')}</div>
- <div class="card"><h3>สถานที่แข่งขัน</h3><p class="d">ใช้กับฟุตบอล ฟุตซอล วอลเลย์บอล และตะกร้อ (ปิงปองและเปตองใช้ชื่อสนามตามตารางด้านบน)</p><div class="fields">
+ <div class="card"><h3>สถานที่แข่งขัน</h3><p class="d">ใช้กับฟุตบอล ฟุตซอล วอลเลย์บอล ตะกร้อ และแฮนด์บอล (ปิงปองและเปตองใช้ชื่อสนามตามตารางด้านบน)</p><div class="fields">
   <label class="f wide"><span>ระดับประถมศึกษา</span><input class="input" id="school-p" value="${safe(z.schools.p)}" maxlength="120"></label>
   <label class="f wide"><span>ระดับมัธยมศึกษา</span><input class="input" id="school-s" value="${safe(z.schools.s)}" maxlength="120"></label>
   <label class="f wide"><span>รอบชิงฟุตบอลมัธยม แข่งที่</span><select class="input" id="secFinalSchool"><option value="p" ${(z.secFinalSchool||'p')==='p'?'selected':''}>สนามฟุตบอล · ${safe(z.schools.p)}</option><option value="s" ${z.secFinalSchool==='s'?'selected':''}>สนามฟุตบอล · ${safe(z.schools.s)}</option></select></label></div></div></div>
