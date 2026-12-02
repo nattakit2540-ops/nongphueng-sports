@@ -916,13 +916,37 @@ function exportWord(){const M=sheetModel(),wd=[650,5500,850,1772,2000],B='w:val=
  const sfx=view==='schedule'&&schedMode==='sport'?'_'+sport(activeSport).name:view==='schedule'&&schedMode==='list'&&filter.day!=='all'?'_'+filter.day:'';
  saveBlob(docxBlob(body,sect),`ตารางการแข่งขัน${sfx}.docx`);toast('ส่งออกไฟล์ Word แล้ว')}
 function svgToPng(svg,scale){return new Promise((ok,bad)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width*scale;c.height=im.height*scale;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?b.arrayBuffer().then(a=>ok(new Uint8Array(a))):bad(new Error('png')),'image/png')};im.onerror=()=>bad(new Error('svg'));im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
-async function exportBracketWord(all){const divs=all?sport(activeSport).divs:[activeDivision];toast(`กำลังสร้างไฟล์ Word${all?` (${divs.length} ประเภท)`:''}…`);
- try{const cx=9900000,cy=Math.round(cx*690/1100),pngs=[],paras=[];
- for(let i=0;i<divs.length;i++){pngs.push(await svgToPng(bracketSVG(activeSport,divs[i]),2.5));const rid=i?'rIdImg'+(i+1):'rIdImg';
-  const pic=`<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${i+1}" name="bracket${i+1}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${i+1}" name="image${i+1}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
-  paras.push((i?'<w:p><w:r><w:br w:type="page"/></w:r></w:p>':'')+wPara(pic,{jc:'center'}))}
+/* editable bracket for Word: a table whose cell borders draw the bracket lines; every name / time / venue is plain text */
+function bracketDocxXML(sid,did,first){const oc=new Map(),O=m=>outcome(sid,did,m,oc),sch=bdata(sid,did).schedules;
+ const W=[4300,380,3300,380,3300,380,2900],NR=24,cells=Array.from({length:NR},()=>W.map(()=>({r:'',jc:'',bb:0,rb:0})));
+ const R=(t,o={})=>`<w:r><w:rPr>${o.b?'<w:b/><w:bCs/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}<w:sz w:val="${o.sz||26}"/><w:szCs w:val="${o.sz||26}"/></w:rPr><w:t xml:space="preserve">${safe(t)}</w:t></w:r>`;
+ const P=(runs,o={})=>`<w:p><w:pPr>${o.pb?'<w:pageBreakBefore/>':''}${o.jc?`<w:jc w:val="${o.jc}"/>`:''}${o.after?`<w:spacing w:after="${o.after}"/>`:''}</w:pPr>${runs}</w:p>`;
+ const line=(r,c0,c1,w)=>{for(let c=c0;c<=c1;c++)cells[r][c].bb=Math.max(cells[r][c].bb,w)};
+ const vert=(c,r0,r1,w)=>{for(let r=r0+1;r<=r1;r++)cells[r][c].rb=Math.max(cells[r][c].rb,w)};
+ const info=(m,r,c)=>{const sc=sch[m]||{},o=O(m);cells[r][c].r=R(`${o.completed?'จบแล้ว':ROUND[MATCH[m].round]} · ${sc.date&&sc.time?`${dShort(sc.date)} ${sc.time} น.`:'ยังไม่จัดเวลา'}`,{sz:22,b:true});if(sc.venue)cells[r+1][c].r=R(sc.venue.split(' · ')[0],{sz:22,c:'444444'})};
+ // the line of one side of a match: team name (or "winner of match n"), score once played
+ const side=(m,i,r,c0,c1)=>{const o=O(m),t=i?o.b:o.a,tbd=t===null,win=o.completed&&t===o.winner,lose=o.completed&&!win;
+  line(r,c0,c1,win?24:12);cells[r][c0===0?0:c1].r=R((tbd?sideLabel(m,i):`${CODES[t]}  ${TEAMS[t]}`)+(o.completed?`   ( ${i?o.result.b:o.result.a} )`:''),{b:win,c:tbd||lose?'808080':''});return win};
+ const num=(m,r,c)=>{cells[r][c].r=R(String(MATCH[m].number),{b:true,sz:24});cells[r][c].jc='center'};
+ // upper half: match 1 -> match 2 ; lower half: match 3 -> match 4 ; final: match 5
+ side('M1',0,2,0,0);side('M1',1,6,0,0);vert(0,2,6,12);num('M1',4,1);
+ side('M2',0,4,1,2);info('M1',5,2);side('M2',1,10,0,2);vert(2,4,10,12);num('M2',7,3);
+ side('M3',0,14,0,0);side('M3',1,18,0,0);vert(0,14,18,12);num('M3',16,1);
+ side('M4',0,16,1,2);info('M3',17,2);side('M4',1,22,0,2);vert(2,16,22,12);num('M4',19,3);
+ side('M5',0,7,3,4);info('M2',8,4);side('M5',1,19,3,4);info('M4',20,4);vert(4,7,19,12);num('M5',13,5);
+ const f=O('M5');line(13,5,6,f.completed?24:12);cells[13][6].r=R(f.completed?TEAMS[f.winner]:'รอผู้ชนะเลิศ',{b:true,sz:30,c:f.completed?'':'808080'});info('M5',14,6);
+ const bd=w=>`w:val="single" w:sz="${w}" w:space="0" w:color="000000"`;
+ const tc=(c,w,head)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:tcBorders>${head?`<w:bottom w:val="single" w:sz="6" w:space="0" w:color="999999"/>`:''}${!head&&c.bb?`<w:bottom ${bd(c.bb)}/>`:''}${!head&&c.rb?`<w:right ${bd(c.rb)}/>`:''}</w:tcBorders><w:vAlign w:val="bottom"/></w:tcPr>${P(c.r,{jc:c.jc})}</w:tc>`;
+ const heads=['รอบแรก','','รอบรองชนะเลิศ','','รอบชิงชนะเลิศ','','ผู้ชนะเลิศ'];
+ const hrow=`<w:tr><w:trPr><w:trHeight w:val="420" w:hRule="atLeast"/></w:trPr>${W.map((w,c)=>tc({r:heads[c]?R(heads[c],{b:true,sz:28}):''},w,true)).join('')}</w:tr>`;
+ const rows=cells.filter(row=>row.some(c=>c.r||c.bb||c.rb)).map(row=>`<w:tr><w:trPr><w:trHeight w:val="300" w:hRule="atLeast"/></w:trPr>${row.map((c,k)=>tc(c,W[k])).join('')}</w:tr>`).join('');
+ const tbl=`<w:tbl><w:tblPr><w:tblW w:w="${W.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:jc w:val="center"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="20" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${hrow}${rows}</w:tbl>`;
+ const vs=[...new Set(MATCH_ORDER.map(m=>(sch[m]||{}).venue).filter(Boolean))];
+ return P(R(`ผังการแข่งขัน${sport(sid).name} ${div(did).name}`,{b:true,sz:40}),{jc:'center',pb:!first})+P(R(state.eventName,{sz:28,c:'444444'}),{jc:'center',after:160})+tbl+(vs.length?P(R('สนามแข่งขัน: '+vs.join('  /  '),{sz:24,c:'333333'}),{after:0}).replace('<w:pPr>','<w:pPr><w:spacing w:before="160"/>'):'')}
+async function exportBracketWord(all){const divs=all?sport(activeSport).divs:[activeDivision];
+ try{const body=divs.map((d,i)=>bracketDocxXML(activeSport,d,i===0)).join('');
  const sect='<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>';
- saveBlob(docxBlob(paras.join(''),sect,pngs),all?`ผังการแข่งขัน_${sport(activeSport).name}_ทุกประเภท.docx`:`ผังการแข่งขัน_${sport(activeSport).name}_${div(activeDivision).name}.docx`);toast(all?`ส่งออกผัง${sport(activeSport).name}ทุกประเภท (${divs.length} หน้า) เป็น Word แล้ว`:'ส่งออกผังเป็น Word แล้ว')}catch(err){toast('ส่งออก Word ไม่สำเร็จ: '+err.message)}}
+ saveBlob(docxBlob(body,sect),all?`ผังการแข่งขัน_${sport(activeSport).name}_ทุกประเภท.docx`:`ผังการแข่งขัน_${sport(activeSport).name}_${div(activeDivision).name}.docx`);toast(all?`ส่งออกผัง${sport(activeSport).name}ทุกประเภท (${divs.length} หน้า) เป็น Word แล้ว — แก้ไขข้อความได้`:'ส่งออกผังเป็น Word แล้ว — แก้ไขข้อความได้')}catch(err){toast('ส่งออก Word ไม่สำเร็จ: '+err.message)}}
 function exportDayCSV(){const d=reportDay,es=dailyEvents(d);const head=['วันที่','ชนิดกีฬา','ประเภท','คู่ที่','รอบ','เวลา','สนาม','ทีมที่ 1','คะแนน 1','คะแนน 2','ทีมที่ 2','ผู้ชนะ'];
  const rows=[head,...es.map(e=>[d,sport(e.s).name,div(e.d).name,e.number,ROUND[e.round],e.schedule.time,e.schedule.venue||'',teamLabel(e,0),e.completed?e.result.a:'',e.completed?e.result.b:'',teamLabel(e,1),e.completed?TEAMS[e.winner]:'ยังไม่แข่ง'])];
  download('﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),`รายงานผล_${d}.csv`,'text/csv;charset=utf-8');toast('ส่งออกรายงานประจำวันแล้ว')}
