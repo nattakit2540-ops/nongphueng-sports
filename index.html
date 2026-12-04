@@ -598,6 +598,9 @@ function migrate(v){if(!v||typeof v!=='object'||(v.version!==2&&v.version!==3)||
  const old=v.settings.sports||{},sports={};SPORTS.forEach(s=>{const o=old[s.id]||{};const dbd=o.durByDiv&&typeof o.durByDiv==='object'?o.durByDiv:(s.durByDiv||{});sports[s.id]={duration:Number(o.duration)||s.duration,durByDiv:{...dbd},byLevel:o.byLevel===undefined?!!s.byLevel:!!o.byLevel,venue:String(o.venue||s.venue),courts:Math.min(16,Math.max(1,Number(o.courts)||s.courts)),days:Array.isArray(o.days)?o.days.filter(d=>typeof d==='string'):[...(DEF_DAYS[s.id]||[])]}});
  const op=v.settings.plan||{},plan={};PLAN_DEF.forEach(r=>{const o=op[r.id];plan[r.id]=o&&/^\d{4}-\d\d-\d\d$/.test(o.date)&&/^\d\d:\d\d$/.test(o.from)&&/^\d\d:\d\d$/.test(o.to)?{date:o.date,from:o.from,to:o.to}:{date:r.def[0],from:r.def[1],to:r.def[2]}});
  const os=v.settings.schools||{},schools={p:typeof os.p==='string'?os.p:SCHOOLS_DEF.p,s:typeof os.s==='string'?os.s:SCHOOLS_DEF.s};
+ // handball times (21 Dec) for saved data from before they were set; only when no handball match has a time yet
+ {const T={primary_male:['09:00','11:20','10:10','13:00','14:10'],primary_female:['09:35','11:55','10:45','13:35','14:45'],secondary_male:['09:00','10:30','13:00','14:30','16:00'],secondary_female:['09:45','11:15','13:45','15:15','16:45']},bs=Object.keys(T).map(d=>brackets[key('handball',d,'_')]);
+  if(bs.every(b=>b&&!Object.keys(b.schedules).length)&&sports.handball.days.includes('2026-12-21'))Object.keys(T).forEach((d,i)=>{const lv=d.startsWith('primary')?'p':'s',ve=sports.handball.venue+(schools[lv]?' · '+schools[lv]:'');['M1','M2','M3','M4','M5'].forEach((m,j)=>{bs[i].schedules[m]={date:'2026-12-21',time:T[d][j],venue:ve}})})}
  return {...v,version:3,settings:{...v.settings,sports,plan,schools},brackets}}
 const validState=v=>Boolean(migrate(v));
 function load(){try{const v=migrate(JSON.parse(localStorage.getItem(KEY)));if(v)return v}catch(e){console.warn(e)}return defaultState()}
