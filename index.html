@@ -277,6 +277,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disa
 .lvl{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
 .lvl-l{font:600 12.5px var(--num);letter-spacing:2px;color:var(--pink-d);flex:none}
 .seed{margin-top:16px}.seed-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.seed-head p.d{margin-bottom:14px}
+.abc{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--pink-d);color:#fff;font:700 14px/1 var(--num)}.seed-lbl .abc{width:28px;height:28px;font-size:16px;margin-right:8px}.seed-slot .seed-lbl{display:flex;align-items:center;font-size:13px}
 .seed-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .seed-col h4{margin:0 0 8px;font:600 14.5px var(--display);color:var(--pink-d)}
 .seed-slot{border:1.5px dashed var(--line2);border-radius:16px;padding:8px 10px 10px;margin-bottom:8px;transition:border-color .2s,background .2s}
@@ -635,6 +636,8 @@ function lunchGrace(e){const z=state.settings;return e.s==='football'?0:Math.max
 function slotOf(e){const z=state.settings,p=planFor(e),r=planRule(e.s,e.d,e.round,e.m);if(p&&r&&r.fixed)return {dates:[p.date],from:p.from,to:toTime(atTime(p.from)+e.duration)};const to=x=>x&&x===z.lunchFrom?toTime(atTime(x)+lunchGrace(e)):x;return p?{dates:[p.date],from:p.from,to:to(p.to)}:{dates:sportDays(e.s),from:z.timeFrom,to:z.timeTo}}
 const compDays=()=>{const z=state.settings,all=dateList(z.dateFrom,z.dateTo);if(!Array.isArray(z.days)||!z.days.length)return all;const pick=all.filter(d=>z.days.includes(d));return pick.length?pick:all};
 const seedOf=(s,d,slot)=>{const v=(bdata(s,d).seeds||SEED0)[slot];return v===undefined?null:v};
+// draw letters A-F: the six slots teams are drawn into (A v B, C waits; D v E, F waits)
+const slotABC=(m,i)=>{const k=MATCH[m].sides[i].team;return k===undefined?'':'ABCDEF'[k]};
 const sideLabel=(m,i)=>{const w=MATCH[m].sides[i].winner;return w?`ผู้ชนะคู่ที่ ${MATCH[w].number}`:'รอจัดทีม'};
 const durOf=(sid,d)=>{const o=state.settings.sports[sid]||{};return Number((o.durByDiv||{})[d])||Number(o.duration)||sport(sid).duration};
 const venueList=(sid,lv)=>{const o=state.settings.sports[sid],v0=o.venue||sport(sid).venue,v=o.byLevel&&lv?`${v0} ${LEVELS[lv]}`:v0,n=Number(o.courts)||1,base=n>1?Array.from({length:n},(_,i)=>`${v} ${i+1}`):[v],sc=lv&&state.settings.schools?String(state.settings.schools[venueLv(sid,lv)]||'').trim():'';return sc?base.map(x=>`${x} · ${sc}`):base};
@@ -775,7 +778,7 @@ function bracketBoard(){const oc=new Map(),O=m=>outcome(activeSport,activeDivisi
  for(const [m,side,sx,sy] of BARMS){const dl=Math.round((BJ[m].x-300)*1.3),o=O(m),j=BJ[m],t=side?o.b:o.a,tbd=t===null,win=o.completed&&t===o.winner,lose=o.completed&&!win;
   const cls=win?'win':lose?'lose':(!tbd&&sx?'adv':'');paths+=`<path pathLength="1" class="${cls} ${cls==='adv'?'':'draw'}" style="animation-delay:${dl}ms" d="M${sx} ${sy}H${j.x}V${j.y}"/>`;
   const left=sx?sx+30:0,w=j.x-left-12,name=tbd?sideLabel(m,side):TEAMS[t];
-  labels+=`<button class="bl ${win?'win':''} ${lose?'lose':''} ${tbd?'tbd':''}" style="left:${left}px;top:${sy-35}px;width:${w}px;animation-delay:${dl+120}ms" data-match="${m}" title="${safe(name)}"><span class="code">${tbd?'–':CODES[t]}</span><span class="name">${safe(name)}</span>${o.completed?`<span class="score">${side?o.result.b:o.result.a}</span>`:o.result.live&&Number.isInteger(o.result.a)&&!tbd?`<span class="score live">${side?o.result.b:o.result.a}</span>`:''}</button>`}
+  labels+=`<button class="bl ${win?'win':''} ${lose?'lose':''} ${tbd?'tbd':''}" style="left:${left}px;top:${sy-35}px;width:${w}px;animation-delay:${dl+120}ms" data-match="${m}" title="${safe(name)}">${slotABC(m,side)?`<span class="abc">${slotABC(m,side)}</span>`:''}<span class="code">${tbd?'–':CODES[t]}</span><span class="name">${safe(name)}</span>${o.completed?`<span class="score">${side?o.result.b:o.result.a}</span>`:o.result.live&&Number.isInteger(o.result.a)&&!tbd?`<span class="score live">${side?o.result.b:o.result.a}</span>`:''}</button>`}
  const f=O('M5');paths+=`<path pathLength="1" class="draw ${f.completed?'win':''}" style="animation-delay:950ms" d="M860 370H1080"/>`;
  labels+=`<div class="champ-l ${f.completed?'won':''}" style="left:886px;top:326px">${ic('trophy')}<span>${f.completed?safe(TEAMS[f.winner]):'รอผู้ชนะเลิศ'}</span></div>`;
  for(const m of MATCH_ORDER){const o=O(m),j=BJ[m],sc=sch[m]||{},fin=m==='M5',r=fin?24:20,when=sc.date&&sc.time?`${dShort(sc.date)} · ${sc.time} น.`:'ยังไม่จัดเวลา';
@@ -783,11 +786,11 @@ function bracketBoard(){const oc=new Map(),O=m=>outcome(activeSport,activeDivisi
  const heads=[[0,'Round 1','รอบแรก'],[330,'Semi-final','รอบรองชนะเลิศ'],[610,'Final','รอบชิงชนะเลิศ'],[886,'Champion','ผู้ชนะเลิศ']].map(([x,a,b])=>`<div class="lb-h" style="left:${x}px">${a}<b>${b}</b></div>`).join('');
  return `<div class="lb-wrap"><div class="lb">${heads}<svg viewBox="0 0 1080 612" width="1080" height="612" aria-hidden="true"><defs><linearGradient id="lbg" x1="0" y1="0" x2="1080" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff6fae"/><stop offset="1" stop-color="#3fb8ff"/></linearGradient></defs>${paths}</svg>${labels}${nodes}</div></div>`}
 
-const SEED_LBL=['คู่ 1 · ทีมที่ 1','คู่ 1 · ทีมที่ 2','รอพบผู้ชนะคู่ 1 (คู่ 2)','คู่ 3 · ทีมที่ 1','คู่ 3 · ทีมที่ 2','รอพบผู้ชนะคู่ 3 (คู่ 4)'];
+const SEED_LBL=['คู่ 1 · ทีมที่ 1','คู่ 1 · ทีมที่ 2','รอพบผู้ชนะ A–B (คู่ 2)','คู่ 3 · ทีมที่ 1','คู่ 3 · ทีมที่ 2','รอพบผู้ชนะ D–E (คู่ 4)'];
 const chipHTML=(t,attr)=>`<div class="seed-chip" ${attr} title="ลากไปวางในช่องที่ต้องการ"><span class="grip" aria-hidden="true">⠿</span><span class="code">${CODES[t]}</span><span class="name">${safe(TEAMS[t])}</span></div>`;
 function seedPanel(){const sd=bdata(activeSport,activeDivision).seeds,pool=[0,1,2,3,4,5].filter(t=>!sd.includes(t)),filled=6-pool.length;
- const slot=i=>`<div class="seed-slot ${sd[i]===null?'vacant':''}" data-slot="${i}"><span class="seed-lbl">${SEED_LBL[i]}</span>${sd[i]===null?'<div class="seed-ph">ลากทีมมาวางที่นี่</div>':chipHTML(sd[i],`data-from="${i}"`)}</div>`;
- return `<div class="seed card"><div class="seed-head"><div><h3>จัดสายการแข่งขัน <span class="seed-count ${filled===6?'ok':''}">${filled}/6 ทีม</span></h3><p class="d">${sport(activeSport).name} · ${div(activeDivision).name} — ลากทีมจากด้านล่างไปวางในช่องสายบน/สายล่าง ลากระหว่างช่องเพื่อสลับ หรือลากกลับมาที่กล่องทีมเพื่อเอาออก</p></div><div class="toolbar"><button class="btn btn-sm btn-danger" data-seed="clear" ${filled?'':'disabled'}>ล้างทั้งหมด</button></div></div>
+ const slot=i=>`<div class="seed-slot ${sd[i]===null?'vacant':''}" data-slot="${i}"><span class="seed-lbl"><span class="abc">${'ABCDEF'[i]}</span>${SEED_LBL[i]}</span>${sd[i]===null?'<div class="seed-ph">ลากทีมมาวางที่นี่</div>':chipHTML(sd[i],`data-from="${i}"`)}</div>`;
+ return `<div class="seed card"><div class="seed-head"><div><h3>จัดสายการแข่งขัน <span class="seed-count ${filled===6?'ok':''}">${filled}/6 ทีม</span></h3><p class="d">${sport(activeSport).name} · ${div(activeDivision).name} — จับสลากได้ตัวอักษรใด ลากทีมไปวางในช่อง A–F นั้น ลากระหว่างช่องเพื่อสลับ หรือลากกลับมาที่กล่องทีมเพื่อเอาออก</p></div><div class="toolbar"><button class="btn btn-sm btn-danger" data-seed="clear" ${filled?'':'disabled'}>ล้างทั้งหมด</button></div></div>
  <div class="seed-pool" data-pool="1"><span class="seed-lbl">ทีมที่ยังไม่ได้จัด (${pool.length})</span><div class="pool-chips">${pool.length?pool.map(t=>chipHTML(t,`data-from="pool" data-team="${t}"`)).join(''):'<span class="seed-ph done">จัดครบทุกทีมแล้ว ✓</span>'}</div></div>
  <div class="seed-cols"><div class="seed-col"><h4>สายบน</h4>${[0,1,2].map(slot).join('')}</div><div class="seed-col"><h4>สายล่าง</h4>${[3,4,5].map(slot).join('')}</div></div></div>`}
 function setSeeds(arr){const b=bdata(activeSport,activeDivision);if(!admin||arr.join()===b.seeds.join())return;if(Object.keys(b.results).length&&!confirm('ประเภทนี้มีผลการแข่งขันแล้ว การเปลี่ยนสายจะล้างผลคะแนนทั้งหมดของประเภทนี้ ยืนยันหรือไม่?'))return;b.results={};b.seeds=arr;const r=fixClashes([activeSport,activeDivision]);store();render();toast(r.moved?`จัดสายแล้ว · ${r.full?'จัดเวลาใหม่ทั้งตารางอัตโนมัติ':`ปรับเวลา ${r.moved} นัดอัตโนมัติ`} ไม่ให้ทีมแข่งชนกัน${r.left?` · ยังหาเวลาไม่ได้ ${r.left} นัด`:''}`:'จัดสายการแข่งขันแล้ว')}
@@ -928,7 +931,8 @@ function bracketSVG(sid,did){const oc=new Map(),O=m=>outcome(sid,did,m,oc),sch=b
  for(const [m,side,sx,sy] of BARMS){const o=O(m),j=BJ[m],t=side?o.b:o.a,tbd=t===null,win=o.completed&&t===o.winner,lose=o.completed&&!win;
   g+=`<path d="M${sx+X} ${sy+Y}H${j.x+X}V${j.y+Y}" fill="none" stroke="${win?'#000':lose?'#c8c8c8':'#888'}" stroke-width="${win?4:2}" stroke-linejoin="round"/>`;
   const left=(sx?sx+30:0)+X,name=tbd?sideLabel(m,side):TEAMS[t];
-  g+=T(left+2,sy+Y-9,(tbd?'':CODES[t]+'  ')+name,`font-size="15" ${win?'font-weight="700"':''} fill="${tbd?'#777':lose?'#888':'#000'}"`);
+  const L=slotABC(m,side);if(L)g+=T(left+2,sy+Y-9,L,'font-size="17" font-weight="700"');
+  g+=T(left+(L?22:2),sy+Y-9,(tbd?'':CODES[t]+'  ')+name,`font-size="15" ${win?'font-weight="700"':''} fill="${tbd?'#777':lose?'#888':'#000'}"`);
   if(o.completed)g+=T(j.x+X-12,sy+Y-9,side?o.result.b:o.result.a,`text-anchor="end" font-size="18" font-weight="700" fill="${win?'#000':'#888'}"`)}
  const f=O('M5');g+=`<path d="M${860+X} ${370+Y}H${1090}" fill="none" stroke="${f.completed?'#000':'#888'}" stroke-width="${f.completed?4:2}"/>`;
  g+=T(886+X,370+Y-10,f.completed?TEAMS[f.winner]:'รอผู้ชนะเลิศ',`font-size="18" font-weight="700" fill="${f.completed?'#000':'#777'}"`);
@@ -984,7 +988,7 @@ function bracketDocxXML(sid,did,first){const oc=new Map(),O=m=>outcome(sid,did,m
  const info=(m,r,c)=>{const sc=sch[m]||{},o=O(m);cells[r][c].r=R(`${o.completed?'จบแล้ว':ROUND[MATCH[m].round]} · ${sc.date&&sc.time?`${dShort(sc.date)} ${sc.time} น.`:'ยังไม่จัดเวลา'}`,{sz:22,b:true});if(sc.venue)cells[r+1][c].r=R(sc.venue.split(' · ')[0],{sz:22,c:'444444'})};
  // the line of one side of a match: team name (or "winner of match n"), score once played
  const side=(m,i,r,c0,c1)=>{const o=O(m),t=i?o.b:o.a,tbd=t===null,win=o.completed&&t===o.winner,lose=o.completed&&!win;
-  line(r,c0,c1,win?24:12);cells[r][c0===0?0:c1].r=R((tbd?sideLabel(m,i):`${CODES[t]}  ${TEAMS[t]}`)+(o.completed?`   ( ${i?o.result.b:o.result.a} )`:''),{b:win,c:tbd||lose?'808080':''});return win};
+  line(r,c0,c1,win?24:12);cells[r][c0===0?0:c1].r=(slotABC(m,i)?R(slotABC(m,i)+'   ',{b:true}):'')+R((tbd?sideLabel(m,i):`${CODES[t]}  ${TEAMS[t]}`)+(o.completed?`   ( ${i?o.result.b:o.result.a} )`:''),{b:win,c:tbd||lose?'808080':''});return win};
  const num=(m,r,c)=>{cells[r][c].r=R(String(MATCH[m].number),{b:true,sz:24});cells[r][c].jc='center'};
  // upper half: match 1 -> match 2 ; lower half: match 3 -> match 4 ; final: match 5
  side('M1',0,2,0,0);side('M1',1,6,0,0);vert(0,2,6,12);num('M1',4,1);
