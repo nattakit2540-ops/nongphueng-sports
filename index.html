@@ -554,7 +554,9 @@ const DEF_DAYS={football:['2026-12-22','2026-12-23','2026-12-24'],futsal:['2026-
 const TEAM_SPORTS=['football','futsal','volleyball','takraw','handball'];
 const SCHOOLS_DEF={p:'โรงเรียนชุมชนบ้านหนองผึ้ง (ประพันธ์คุรุราษฎร์อุทิศ)',s:'โรงเรียนหนองผึ้งวิทยาคาร'};
 // school that hosts a sport: pétanque is all at the primary school, the others follow the level
-const venueLv=(sid,lv)=>sid==='petanque'?'p':lv;
+// sports played at one school whatever the level: petanque at the primary school, futsal (from 9 Dec) at the secondary school
+const ONE_SCHOOL={petanque:'p',futsal:'s'};
+const venueLv=(sid,lv)=>ONE_SCHOOL[sid]||lv;
 /* athletics: 24 finals on one day, no bracket; only places 1–3 are recorded */
 const ATH_DATE='2026-12-24',ATH_REPORT='09:30';
 const ATH=[['วิ่ง 1,500 เมตร','s','10:00'],['วิ่ง 100 เมตร','s','10:20'],['วิ่ง 80 เมตร','p','10:40'],['วิ่ง 400 เมตร','s','10:50'],['วิ่ง 100 เมตร','p','11:00'],['วิ่ง 800 เมตร','s','11:10'],['วิ่ง 200 เมตร','p','11:25'],['วิ่ง 200 เมตร','s','11:35'],['วิ่งผลัด 4x100 เมตร','p','11:45'],['วิ่งผลัด 4x100 เมตร','s','11:55'],['กระโดดไกล','p','10:00'],['กระโดดไกล','s','10:40']]
