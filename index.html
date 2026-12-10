@@ -1229,7 +1229,8 @@ $$('#tokenModal [data-close]').forEach(b=>b.addEventListener('click',()=>$('#tok
 const pollPublished=async()=>{if(admin||document.hidden||evDrag)return;const p=await fetchPublished();if(p&&p.publishedAt!==publishedAt){usePublished(p);state=JSON.parse(publishedStr);render();toast('มีผลการแข่งขันอัปเดตใหม่')}};setInterval(pollPublished,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollPublished()});
 async function boot(){const p=await fetchPublished();if(p)usePublished(p);
  const hasLocal=(()=>{try{return Boolean(localStorage.getItem(KEY))}catch(e){return false}})();
- if(admin){if(!hasLocal&&p){state=JSON.parse(publishedStr);store()}else if(hasLocal)store();
+ // admin with a saved copy: when the web has different data (e.g. published from another device), ask which to use, as at login
+ if(admin){if(!hasLocal&&p){state=JSON.parse(publishedStr);store()}else if(hasLocal){if(p&&JSON.stringify(state)!==publishedStr&&confirm('ข้อมูลในเครื่องนี้ไม่ตรงกับบนเว็บ\n\nตกลง = ใช้ข้อมูลล่าสุดจากเว็บ\nยกเลิก = ใช้ข้อมูลที่บันทึกในเครื่องนี้'))state=JSON.parse(publishedStr);store()}
   // no times yet in this browser: schedule automatically by the competition plan and rules
   if(!allEvents().some(hasDate))autoSchedule(false,true)}
  else if(p)state=JSON.parse(publishedStr);
