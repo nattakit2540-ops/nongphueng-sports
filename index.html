@@ -578,8 +578,8 @@ const PLAN_DEF=[
  {id:'semiVT',label:'ฟุตซอล วอลเลย์บอล ตะกร้อ (ทุกประเภท) — รอบรองฯ คู่ที่ 2 (ยกมาแข่งวันที่ 22)',sports:['futsal','volleyball','takraw'],matches:['M2'],rounds:[1],def:['2026-12-22','09:00','17:00']},
  {id:'semi',label:'ฟุตบอล ฟุตซอล วอลเลย์บอล ตะกร้อ — รอบรองชนะเลิศ',sports:TEAM_SPORTS,rounds:[1],def:['2026-12-23','09:00','12:00']},
  {id:'fin3',label:'ฟุตซอล วอลเลย์บอล ตะกร้อ — รอบชิง',sports:['futsal','volleyball','takraw'],rounds:[2],def:['2026-12-23','13:00','17:00']},
- {id:'finFFp',label:'ฟุตบอลหญิง ประถม — รอบชิง (เริ่มตรงเวลา)',sports:['football'],gender:'f',level:'p',fixed:true,rounds:[2],def:['2026-12-23','16:00','16:00']},
- {id:'finFFs',label:'ฟุตบอลหญิง มัธยม — รอบชิง (เริ่มตรงเวลา)',sports:['football'],gender:'f',level:'s',fixed:true,secFinal:true,rounds:[2],def:['2026-12-23','15:00','15:00']},
+ {id:'finFFp',label:'ฟุตบอลหญิง ประถม — รอบชิง (เริ่มตรงเวลา)',sports:['football'],gender:'f',level:'p',fixed:true,rounds:[2],def:['2026-12-23','15:00','15:00']},
+ {id:'finFFs',label:'ฟุตบอลหญิง มัธยม — รอบชิง (เริ่มตรงเวลา)',sports:['football'],gender:'f',level:'s',fixed:true,secFinal:true,rounds:[2],def:['2026-12-23','14:00','14:00']},
  {id:'finFMp',label:'ฟุตบอลชาย ประถม — รอบชิง',sports:['football'],gender:'m',level:'p',rounds:[2],def:['2026-12-24','13:00','17:00']},
  {id:'finFMs',label:'ฟุตบอลชาย มัธยม — รอบชิง (เริ่มตรงเวลา)',sports:['football'],gender:'m',level:'s',fixed:true,secFinal:true,rounds:[2],def:['2026-12-24','14:00','14:00']}];
 function planRule(sid,d,round,m){const dv=div(d),k=divKind(d);for(const r of PLAN_DEF){if(!r.sports.includes(sid)||!r.rounds.includes(round))continue;if(r.matches&&!r.matches.includes(m))continue;if(r.gender&&r.gender!==dv.g)continue;if(r.level&&r.level!==dv.lv)continue;if(r.kinds&&!r.kinds.includes(k))continue;return r}return null}
