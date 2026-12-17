@@ -911,7 +911,7 @@ function dailyReportHTML(){const days=compDays(),all=allEvents();if(!days.includ
  </div>`}
 function sheetEvents(){let es=allEvents();if(view==='schedule'){if(schedMode==='sport')es=es.filter(e=>e.s===activeSport);else if(schedMode==='list'){if(filter.day!=='all')es=es.filter(e=>e.schedule.date===filter.day);if(filter.sport!=='all')es=es.filter(e=>e.s===filter.sport);if(filter.division!=='all')es=es.filter(e=>e.d===filter.division)}}return es}
 /* one data model for the printed sheet and the .docx: days → tables (one per sport · venue · round) → rows */
-function sheetModel(){const es=sheetEvents(),vn=e=>(e.schedule.venue||'').split(' · ')[0],sch=e=>{const p=(e.schedule.venue||'').split(' · ');if(!p[1])return p[0];const s=p[1].replace(/\s*\(.*\)\s*$/,'');return s.length>20?s.replace(/^โรงเรียน/,'รร.'):s},days=new Map();
+function sheetBuild(es){const vn=e=>(e.schedule.venue||'').split(' · ')[0],sch=e=>{const p=(e.schedule.venue||'').split(' · ');if(!p[1])return p[0];const s=p[1].replace(/\s*\(.*\)\s*$/,'');return s.length>20?s.replace(/^โรงเรียน/,'รร.'):s},days=new Map();
  es.forEach(e=>{const d=hasDate(e)?e.schedule.date:'';if(!days.has(d))days.set(d,[]);days.get(d).push(e)});
  const dKeys=[...days.keys()].sort((a,b)=>!a?1:!b?-1:a<b?-1:a>b?1:0),ord=(a,b)=>byTime(a,b)||div(a.d).lv.localeCompare(div(b.d).lv)||DIVS.findIndex(x=>x.id===a.d)-DIVS.findIndex(x=>x.id===b.d)||a.number-b.number;
  return {count:es.length,days:dKeys.map(d=>{const list=days.get(d),groups=new Map();
@@ -919,9 +919,13 @@ function sheetModel(){const es=sheetEvents(),vn=e=>(e.schedule.venue||'').split(
   const gk=[...groups.keys()].sort((a,b)=>{const x=groups.get(a),y=groups.get(b);return SPORTS.findIndex(s=>s.id===x[0].s)-SPORTS.findIndex(s=>s.id===y[0].s)||vn(x[0]).localeCompare(vn(y[0]),'th')});
   const tables=[];gk.forEach(k=>{const g=groups.get(k),v=vn(g[0]);let n=0;
    [...new Set(g.map(e=>e.round))].sort().forEach((r,ri)=>{let lastLv=null;
-    const rows=g.filter(e=>e.round===r).sort(ord).map(e=>{n++;const t=e.schedule.time||'',lv=div(e.d).lv,row={n,a:teamLabel(e,0),b:teamLabel(e,1),wa:e.completed&&e.winner===e.sides[0],wb:e.completed&&e.winner===e.sides[1],t,dv:div(e.d).name,res:sch(e),lv:lastLv!==null&&lv!==lastLv};lastLv=lv;return row});
+    const rows=g.filter(e=>e.round===r).sort(ord).map(e=>{n++;const t=e.schedule.time||'',lv=div(e.d).lv,row={n,e,a:teamLabel(e,0),b:teamLabel(e,1),wa:e.completed&&e.winner===e.sides[0],wb:e.completed&&e.winner===e.sides[1],t,dv:div(e.d).name,res:sch(e),lv:lastLv!==null&&lv!==lastLv};lastLv=lv;return row});
     tables.push({main:ri===0,head:ri===0?`ประเภท${sport(g[0].s).name}${v?`   สนาม${v}`:''}   (${ROUND[r]})`:ROUND[r],rows})})});
   return {label:d?dLong(d):'ยังไม่กำหนดวันเวลา',tables}})}}
+/* printed sheet: one running number per sport (all days, all venues), school names, and "winner of match N" pointing at that number */
+function sheetModel(){const num=new Map(),cnt={};sheetBuild(allEvents()).days.forEach(d=>d.tables.forEach(T=>T.rows.forEach(r=>{const s=r.e.s;cnt[s]=(cnt[s]||0)+1;num.set(r.e.key,cnt[s])})));
+ const lab=(e,i)=>{const t=e.sides[i];if(t!==null&&t!==undefined)return schoolOf(t,e.s,e.d)||TEAMS[t];const w=MATCH[e.m].sides[i].winner;return w?`ผู้ชนะคู่ที่ ${num.get(key(e.s,e.d,w))??MATCH[w].number}`:'รอจัดทีม'};
+ const M=sheetBuild(sheetEvents());M.days.forEach(d=>d.tables.forEach(T=>T.rows.forEach(r=>{r.n=num.get(r.e.key)??r.n;r.a=lab(r.e,0);r.b=lab(r.e,1)})));return M}
 const SHEET_COLS=[['ลำดับ','c-n',6],['คู่แข่งขัน','c-m',51],['เวลา','c-t',8],['รุ่น','c-d',16],['สนามแข่งขัน','c-r',19]];
 function sheetHTML(){const M=sheetModel(),tm=(t,w)=>w?`<b>${safe(t)}</b>`:safe(t);
  const body=M.days.map(d=>`<div class="ps-day">${d.label}</div>`+d.tables.map(T=>`<div class="ps-grp">${T.main?`<h3>${safe(T.head).replace(/ {3}/g,' &nbsp; ')}</h3>`:`<h4>${T.head}</h4>`}<table><thead><tr>${SHEET_COLS.map(([h,c])=>`<th class="${c}">${h}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r=>`<tr${r.lv?' class="lv"':''}><td>${r.n}</td><td class="m">${tm(r.a,r.wa)} &nbsp;-&nbsp; ${tm(r.b,r.wb)}</td><td>${r.t}</td><td>${r.dv}</td><td>${r.res}</td></tr>`).join('')}</tbody></table></div>`).join('')).join('');
