@@ -553,7 +553,7 @@ const DIVS=[{id:'primary_male',name:'ประถมชาย',short:'ชาย'
 const BASIC=['primary_male','primary_female','secondary_male','secondary_female'];
 const SPORTS=[{id:'football',name:'ฟุตบอล',en:'Football',duration:60,durByDiv:{primary_male:60,primary_female:60,secondary_male:60,secondary_female:60},venue:'สนามฟุตบอล',courts:1,divs:BASIC},{id:'futsal',name:'ฟุตซอล',en:'Futsal',duration:60,venue:'สนามฟุตซอล',courts:1,divs:['primary_male','secondary_male']},{id:'volleyball',name:'วอลเลย์บอล',en:'Volleyball',duration:60,venue:'สนามวอลเลย์บอล',courts:1,divs:BASIC},
  {id:'tabletennis',name:'ปิงปอง',en:'Table Tennis',duration:15,venue:'โต๊ะปิงปอง',courts:1,byLevel:true,divs:['p_sgl_m','p_sgl_f','p_dbl_m','p_dbl_f','p_team_x','s_sgl_m','s_sgl_f','s_dbl_m','s_dbl_f','s_team_x']},
- {id:'petanque',name:'เปตอง',en:'Pétanque',duration:45,venue:'สนามเปตอง',courts:8,divs:['p_sgl_m','p_sgl_f','p_dbl_m','p_dbl_f','p_team_m','p_team_f','s_sgl_m','s_sgl_f','s_dbl_m','s_dbl_f','s_team_m','s_team_f']},
+ {id:'petanque',name:'เปตอง',en:'Pétanque',duration:45,venue:'สนามเปตอง',courts:12,divs:['p_sgl_m','p_sgl_f','p_dbl_m','p_dbl_f','p_team_m','p_team_f','s_sgl_m','s_sgl_f','s_dbl_m','s_dbl_f','s_team_m','s_team_f']},
  {id:'takraw',name:'ตะกร้อ',en:'Sepak Takraw',duration:40,venue:'สนามตะกร้อ',courts:1,divs:BASIC},
  {id:'handball',name:'แฮนด์บอล',en:'Handball',duration:45,durByDiv:{primary_male:35,primary_female:35,secondary_male:45,secondary_female:45},venue:'สนามแฮนด์บอล',courts:1,divs:BASIC}];
 const DEF_DAYS={football:['2026-12-22','2026-12-23','2026-12-24'],futsal:['2026-12-22','2026-12-23','2026-12-24'],volleyball:['2026-12-22','2026-12-23','2026-12-24'],takraw:['2026-12-22','2026-12-23','2026-12-24'],handball:['2026-12-21'],tabletennis:['2026-12-21'],petanque:['2026-12-21']};
@@ -568,9 +568,9 @@ const ATH_DATE='2026-12-24',ATH_REPORT='09:30';
 const ATH=[['วิ่ง 1,500 เมตร','s','10:00'],['วิ่ง 100 เมตร','s','10:20'],['วิ่ง 80 เมตร','p','10:40'],['วิ่ง 400 เมตร','s','10:50'],['วิ่ง 100 เมตร','p','11:00'],['วิ่ง 800 เมตร','s','11:10'],['วิ่ง 200 เมตร','p','11:25'],['วิ่ง 200 เมตร','s','11:35'],['วิ่งผลัด 4x100 เมตร','p','11:45'],['วิ่งผลัด 4x100 เมตร','s','11:55'],['กระโดดไกล','p','10:00'],['กระโดดไกล','s','10:40']]
  .flatMap(([name,lv,time],i)=>['ชาย','หญิง'].map((g,j)=>({no:String(i*2+j+1).padStart(3,'0'),name,dv:LEVELS[lv]+g,time})));
 const PLAN_DEF=[
- {id:'pq_td',label:'เปตอง ประเภททีมและคู่ — ช่วงเช้า (รอบแรก รอบรองฯ)',sports:['petanque'],kinds:['team','dbl'],rounds:[0,1],def:['2026-12-21','09:00','12:00']},
+ {id:'pq_td',label:'เปตอง ประเภททีมและคู่ — รอบแรก รอบรองฯ',sports:['petanque'],kinds:['team','dbl'],rounds:[0,1],def:['2026-12-21','09:00','14:00']},
  {id:'pq_tdf',label:'เปตอง ประเภททีมและคู่ — รอบชิง ช่วงบ่าย',sports:['petanque'],kinds:['team','dbl'],rounds:[2],def:['2026-12-21','13:00','17:00']},
- {id:'pq_s',label:'เปตอง ประเภทเดี่ยว — ช่วงบ่าย (ทุกรอบ)',sports:['petanque'],kinds:['sgl'],rounds:[0,1,2],def:['2026-12-21','13:00','17:00']},
+ {id:'pq_s',label:'เปตอง ประเภทเดี่ยว — ทุกรอบ',sports:['petanque'],kinds:['sgl'],rounds:[0,1,2],def:['2026-12-21','09:00','15:00']},
  {id:'tt',label:'ปิงปอง ทุกประเภท (ทุกรอบ)',sports:['tabletennis'],rounds:[0,1,2],def:['2026-12-21','09:30','17:00']},
  {id:'hb',label:'แฮนด์บอล ทุกประเภท (ทุกรอบ) — วันเดียวจบ',sports:['handball'],rounds:[0,1,2],def:['2026-12-21','09:00','17:30']},
  {id:'r1',label:'ฟุตบอล ฟุตซอล วอลเลย์บอล ตะกร้อ — รอบแรก',sports:TEAM_SPORTS,rounds:[0],def:['2026-12-22','09:00','17:00']},
@@ -917,7 +917,7 @@ function sheetBuild(es){const vn=e=>(e.schedule.venue||'').split(' · ')[0],sch=
  const dKeys=[...days.keys()].sort((a,b)=>!a?1:!b?-1:a<b?-1:a>b?1:0),ord=(a,b)=>byTime(a,b)||div(a.d).lv.localeCompare(div(b.d).lv)||DIVS.findIndex(x=>x.id===a.d)-DIVS.findIndex(x=>x.id===b.d)||a.number-b.number;
  return {count:es.length,days:dKeys.map(d=>{const list=days.get(d),groups=new Map();
   list.forEach(e=>{const k=e.s+'|'+vn(e);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)});
-  const gk=[...groups.keys()].sort((a,b)=>{const x=groups.get(a),y=groups.get(b);return SPORTS.findIndex(s=>s.id===x[0].s)-SPORTS.findIndex(s=>s.id===y[0].s)||vn(x[0]).localeCompare(vn(y[0]),'th')});
+  const gk=[...groups.keys()].sort((a,b)=>{const x=groups.get(a),y=groups.get(b);return SPORTS.findIndex(s=>s.id===x[0].s)-SPORTS.findIndex(s=>s.id===y[0].s)||vn(x[0]).localeCompare(vn(y[0]),'th',{numeric:true})});
   const tables=[];gk.forEach(k=>{const g=groups.get(k),v=vn(g[0]);let n=0;
    [...new Set(g.map(e=>e.round))].sort().forEach((r,ri)=>{let lastLv=null;
     const rows=g.filter(e=>e.round===r).sort(ord).map(e=>{n++;const t=e.schedule.time||'',lv=div(e.d).lv,row={n,e,a:teamLabel(e,0),b:teamLabel(e,1),wa:e.completed&&e.winner===e.sides[0],wb:e.completed&&e.winner===e.sides[1],t,dv:div(e.d).name,res:sch(e),lv:lastLv!==null&&lv!==lastLv};lastLv=lv;return row});
