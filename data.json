@@ -1,5 +1,5 @@
 {
- "publishedAt": "2026-12-21T10:21:57.603Z",
+ "publishedAt": "2026-12-21T10:53:40.155Z",
  "state": {
   "version": 3,
   "eventName": "แข่งขันกีฬาอำเภอเกษตรวิสัย “หนองผึ้งเกมส์”",
@@ -572,7 +572,38 @@
     ]
    },
    "tabletennis|p_sgl_m|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M2": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M3": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M4": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M5": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     }
+    },
     "schedules": {
      "M1": {
       "date": "2026-12-21",
@@ -610,7 +641,38 @@
     ]
    },
    "tabletennis|p_sgl_f|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M2": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M3": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M4": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M5": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     }
+    },
     "schedules": {
      "M1": {
       "date": "2026-12-21",
@@ -648,7 +710,38 @@
     ]
    },
    "tabletennis|p_dbl_m|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M2": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M3": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M4": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M5": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     }
+    },
     "schedules": {
      "M3": {
       "date": "2026-12-21",
@@ -686,7 +779,38 @@
     ]
    },
    "tabletennis|p_dbl_f|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M2": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M3": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M4": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M5": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     }
+    },
     "schedules": {
      "M1": {
       "date": "2026-12-21",
@@ -724,7 +848,38 @@
     ]
    },
    "tabletennis|p_team_x|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M2": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M3": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M4": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M5": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     }
+    },
     "schedules": {
      "M1": {
       "date": "2026-12-21",
@@ -762,7 +917,20 @@
     ]
    },
    "tabletennis|s_sgl_m|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M2": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     }
+    },
     "schedules": {
      "M1": {
       "date": "2026-12-21",
@@ -800,7 +968,38 @@
     ]
    },
    "tabletennis|s_sgl_f|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M2": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M3": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M4": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M5": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     }
+    },
     "schedules": {
      "M3": {
       "date": "2026-12-21",
@@ -838,7 +1037,38 @@
     ]
    },
    "tabletennis|s_dbl_m|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M2": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M3": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M4": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M5": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     }
+    },
     "schedules": {
      "M1": {
       "date": "2026-12-21",
@@ -876,7 +1106,38 @@
     ]
    },
    "tabletennis|s_dbl_f|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M2": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M3": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M4": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M5": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     }
+    },
     "schedules": {
      "M1": {
       "date": "2026-12-21",
@@ -914,7 +1175,38 @@
     ]
    },
    "tabletennis|s_team_x|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M2": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M3": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "b",
+      "noScore": true
+     },
+     "M4": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     },
+     "M5": {
+      "a": 0,
+      "b": 0,
+      "tieWinner": "a",
+      "noScore": true
+     }
+    },
     "schedules": {
      "M3": {
       "date": "2026-12-21",
@@ -2084,7 +2376,7 @@
     ]
    }
   },
-  "rev": 25,
+  "rev": 26,
   "athletics": {}
  }
 }
