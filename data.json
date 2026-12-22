@@ -1,5 +1,5 @@
 {
- "publishedAt": "2026-12-22T10:51:24.301Z",
+ "publishedAt": "2026-12-22T10:54:13.851Z",
  "state": {
   "version": 3,
   "eventName": "แข่งขันกีฬาอำเภอเกษตรวิสัย “หนองผึ้งเกมส์”",
@@ -192,7 +192,13 @@
   },
   "brackets": {
    "football|primary_male|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 1,
+      "b": 3,
+      "tieWinner": ""
+     }
+    },
     "schedules": {
      "M1": {
       "date": "2026-12-22",
@@ -230,7 +236,18 @@
     ]
    },
    "football|primary_female|_": {
-    "results": {},
+    "results": {
+     "M1": {
+      "a": 2,
+      "b": 1,
+      "tieWinner": ""
+     },
+     "M2": {
+      "a": 3,
+      "b": 1,
+      "tieWinner": ""
+     }
+    },
     "schedules": {
      "M1": {
       "date": "2026-12-22",
@@ -2550,7 +2567,7 @@
     ]
    }
   },
-  "rev": 29,
+  "rev": 30,
   "athletics": {}
  }
 }
